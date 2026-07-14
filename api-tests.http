@@ -1,0 +1,78 @@
+### 1. Register Tenant
+POST http://localhost:5150/api/tenants
+Content-Type: application/json
+
+{
+  "name": "Test Company",
+  "email": "test@company.com",
+  "webhookUrl": "https://webhook.site/unique-endpoint-id"
+}
+
+### 2. Get Tenant Info
+GET http://localhost:5150/api/tenants/me
+X-Tenant-Key: YOUR_API_KEY_HERE
+
+### 3. Get Usage Statistics
+GET http://localhost:5150/api/tenants/me/usage
+X-Tenant-Key: YOUR_API_KEY_HERE
+
+### 4. Update Tenant
+PATCH http://localhost:5150/api/tenants/me
+X-Tenant-Key: YOUR_API_KEY_HERE
+Content-Type: application/json
+
+{
+  "name": "Updated Company Name",
+  "webhookUrl": "https://new-webhook.site/endpoint"
+}
+
+### 5. Send Email
+POST http://localhost:5150/api/messages
+X-Tenant-Key: YOUR_API_KEY_HERE
+Content-Type: application/json
+
+{
+  "type": 0,
+  "to": "recipient@example.com",
+  "from": "sender@example.com",
+  "subject": "Test Email",
+  "content": "This is a test email"
+}
+
+### 6. Send SMS
+POST http://localhost:5150/api/messages
+X-Tenant-Key: YOUR_API_KEY_HERE
+Content-Type: application/json
+
+{
+  "type": 1,
+  "to": "+1234567890",
+  "from": "+0987654321",
+  "subject": "",
+  "content": "Test SMS message"
+}
+
+### 7. List Messages (with pagination)
+GET http://localhost:5150/api/messages?page=1&pageSize=25&sortBy=createdAt&sortOrder=desc
+X-Tenant-Key: YOUR_API_KEY_HERE
+
+### 8. List Messages (with filters)
+GET http://localhost:5150/api/messages?status=0&type=0&page=1&pageSize=10
+X-Tenant-Key: YOUR_API_KEY_HERE
+
+### 9. List Messages (date range)
+GET http://localhost:5150/api/messages?dateFrom=2026-01-01&dateTo=2026-12-31
+X-Tenant-Key: YOUR_API_KEY_HERE
+
+### 10. Get Message Status
+GET http://localhost:5150/api/messages/1
+X-Tenant-Key: YOUR_API_KEY_HERE
+
+### 11. Health Check
+GET http://localhost:5150/health
+
+### 12. Health Readiness
+GET http://localhost:5150/health/ready
+
+### 13. Health Liveness
+GET http://localhost:5150/health/live

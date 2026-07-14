@@ -1,0 +1,103 @@
+### Test 1: Health Check
+GET http://localhost:5150/health
+Accept: application/json
+
+###
+
+### Test 2: Register Tenant
+POST http://localhost:5150/api/tenants
+Content-Type: application/json
+
+{
+  "name": "Test Company",
+  "email": "test@example.com"
+}
+
+###
+
+### Test 3: Register User (for JWT auth)
+# First get the tenant API key from Test 2 response, then use it here
+POST http://localhost:5150/api/auth/register
+Content-Type: application/json
+X-API-Key: YOUR_TENANT_API_KEY_FROM_TEST_2
+
+{
+  "email": "admin@testcompany.com",
+  "password": "SecurePassword123!",
+  "role": "Admin"
+}
+
+###
+
+### Test 4: Login with JWT
+POST http://localhost:5150/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@testcompany.com",
+  "password": "SecurePassword123!"
+}
+
+###
+
+### Test 5: Send Email (Mock Mode)
+POST http://localhost:5150/api/messages
+Content-Type: application/json
+X-API-Key: YOUR_TENANT_API_KEY_FROM_TEST_2
+
+{
+  "type": "Email",
+  "to": "recipient@example.com",
+  "from": "sender@example.com",
+  "subject": "Test Email",
+  "content": "This is a test email using MailKit SMTP (mock mode)"
+}
+
+###
+
+### Test 6: Send SMS (Mock Mode)
+POST http://localhost:5150/api/messages
+Content-Type: application/json
+X-API-Key: YOUR_TENANT_API_KEY_FROM_TEST_2
+
+{
+  "type": "Sms",
+  "to": "+1234567890",
+  "from": "+0987654321",
+  "content": "Test SMS using custom gateway (mock mode)"
+}
+
+###
+
+### Test 7: Send WhatsApp (Mock Mode)
+POST http://localhost:5150/api/messages
+Content-Type: application/json
+X-API-Key: YOUR_TENANT_API_KEY_FROM_TEST_2
+
+{
+  "type": "Whatsapp",
+  "to": "+1234567890",
+  "content": "Test WhatsApp using custom gateway (mock mode)"
+}
+
+###
+
+### Test 8: List Messages
+GET http://localhost:5150/api/messages?page=1&pageSize=10
+X-API-Key: YOUR_TENANT_API_KEY_FROM_TEST_2
+
+###
+
+### Test 9: Get Tenant Usage
+GET http://localhost:5150/api/tenants/me/usage
+X-API-Key: YOUR_TENANT_API_KEY_FROM_TEST_2
+
+###
+
+### Test 10: Refresh JWT Token
+POST http://localhost:5150/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN_FROM_TEST_4"
+}

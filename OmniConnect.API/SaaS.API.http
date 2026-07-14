@@ -1,0 +1,6 @@
+@SaaS.API_HostAddress = http://localhost:5001
+
+GET {{SaaS.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
